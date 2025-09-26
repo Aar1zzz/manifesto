@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Manifesto 🌌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: radial-gradient(circle at top left, #0a0f29, #000);
+      overflow: hidden;
+      color: #fff;
+      position: relative;
+    }
+
+    /* Stars background */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+      opacity: 0.3;
+      z-index: 0;
+      animation: twinkle 8s linear infinite;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      50% { opacity: 0.4; }
+      to { opacity: 0.2; }
+    }
+
+    h1, .option, .back-btn {
+      font-size: 36px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      z-index: 1;
+    }
+
+    h1:hover, .option:hover, .back-btn:hover {
+      transform: scale(1.08);
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 25px #4e8cff, 0 0 40px #001eff;
+    }
+
+    h1:active, .option:active, .back-btn:active {
+      transform: scale(0.95);
+    }
+
+    .options-container, .content-container {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      z-index: 1;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .content-container p {
+      font-size: 20px;
+      max-width: 600px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .instagram-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255,255,255,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .instagram-icon:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 30px #ff0077, 0 0 50px #ff77ff;
+    }
+
+  </style>
+</head>
+<body>
+  <h1 id="title">The Manifesto</h1>
+
+  <div class="options-container" id="mainOptions">
+    <div class="option" id="reasonBtn">Reason for this Web</div>
+    <div class="option" id="aboutBtn">About Me</div>
+  </div>
+
+  <div class="content-container" id="reasonContent">
+    <p>This website was developed by me (Aariz) and I wanna become a web developer soon 🚀</p>
+    <div class="back-btn" id="backFromReason">⬅ Back</div>
+  </div>
+
+  <div class="content-container" id="aboutContent">
+    <p><strong>Name:</strong> Aariz</p>
+    <img class="instagram-icon" id="instaLink" src="https://i.pinimg.com/474x/db/7a/e3/db7ae3a51f2ceb54f0932d9156575e37.jpg" alt="Instagram" />
+    <div class="back-btn" id="backFromAbout">⬅ Back</div>
+  </div>
+
+  <script>
+    const title = document.getElementById('title');
+    const mainOptions = document.getElementById('mainOptions');
+    const reasonBtn = document.getElementById('reasonBtn');
+    const aboutBtn = document.getElementById('aboutBtn');
+    const reasonContent = document.getElementById('reasonContent');
+    const aboutContent = document.getElementById('aboutContent');
+    const backFromReason = document.getElementById('backFromReason');
+    const backFromAbout = document.getElementById('backFromAbout');
+    const instaLink = document.getElementById('instaLink');
+
+    // Title click → show main options
+    title.addEventListener('click', () => {
+      title.style.display = 'none';
+      mainOptions.style.display = 'flex';
+    });
+
+    // Reason button
+    reasonBtn.addEventListener('click', () => {
+      mainOptions.style.display = 'none';
+      reasonContent.style.display = 'flex';
+    });
+
+    // About button
+    aboutBtn.addEventListener('click', () => {
+      mainOptions.style.display = 'none';
+      aboutContent.style.display = 'flex';
+    });
+
+    // Back buttons
+    backFromReason.addEventListener('click', () => {
+      reasonContent.style.display = 'none';
+      title.style.display = 'block';
+    });
+
+    backFromAbout.addEventListener('click', () => {
+      aboutContent.style.display = 'none';
+      title.style.display = 'block';
+    });
+
+    // Instagram link
+    instaLink.addEventListener('click', () => {
+      window.open('https://www.instagram.com/skibidi_aariz/', '_blank');
+    });
+  </script>
+</body>
+</html>
+
